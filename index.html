@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدية عيد الحب 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(to bottom, #ff4e8b, #ff9ecf);
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+h1 {
+    font-size: 40px;
+    animation: fadeIn 3s ease-in-out;
+}
+
+p {
+    font-size: 22px;
+    width: 80%;
+    margin: auto;
+    animation: fadeIn 5s ease-in-out;
+}
+
+button {
+    background-color: white;
+    color: #ff4e8b;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ffe6f0;
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>إلى حبيبي ❤️</h1>
+    <p>
+        كل سنة وأنت الحب اللي نور حياتي ✨  
+        وجودك جنبي هو أجمل هدية من الدنيا 💕  
+        بحبك أكتر من أي كلام يتقال 💌
+    </p>
+
+    <button onclick="showMessage()">اضغط هنا يا قلبي 💖</button>
+
+    <h2 id="loveMessage" style="display:none; margin-top:20px;">
+        أنت نصي التاني وروحي وقلبي 💞  
+        Happy Valentine's Day 💘
+    </h2>
+</div>
+
+<script>
+function showMessage() {
+    document.getElementById("loveMessage").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
